@@ -1,5 +1,5 @@
-const CACHE = 'brasa-local-v2';
-const OLD_CACHE = 'brasa-local-v1';
+const CACHE = 'brasa-local-v3';
+const OLD_CACHES = ['brasa-local-v1', 'brasa-local-v2'];
 const FILES = ['./', './index.html', './manifest.webmanifest', './assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png'];
 const shellUrl = new URL('./index.html', self.registration.scope).href;
 const startUrl = new URL('./', self.registration.scope).href;
@@ -11,7 +11,7 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.delete(OLD_CACHE).then(() => self.clients.claim()));
+  event.waitUntil(Promise.all(OLD_CACHES.map(name => caches.delete(name))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', event => {

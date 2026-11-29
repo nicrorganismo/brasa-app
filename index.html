@@ -68,7 +68,7 @@ input[type=number],input[type=date],input[type=time],input[type=text],input[type
 <section id="view-edital" class="section"><div class="section-title"><div><p class="eyebrow">02 / Cobertura de conteúdo</p><h1>Meu edital.</h1><p>Assuntos agrupados por disciplina, marcados conforme o domínio.</p></div></div><div class="card"><div class="cardfloat"><div class="ring" id="syllabusRing"><div class="ringinner" id="syllabusPct">0%</div></div><div><h3>Conteúdos dominados</h3><p class="dim tiny" id="syllabusSummary">0 de 0 agrupamentos</p><p class="tiny muted">Marque somente quando conseguir resolver questões sem consulta.</p></div></div></div><div class="card"><div class="cardhead"><h3>Disciplinas</h3><select id="syllabusFilter" style="max-width:155px"><option value="all">Todas</option><option value="Específicos">Específicos</option><option value="Gerais">Gerais</option><option value="Discursiva">Discursiva</option></select></div><div id="subjectList" class="subjects"></div></div><div id="subjectDetail" class="card"></div><div class="notice">Esses itens são agrupamentos pedagógicos do conteúdo do edital, não uma transcrição integral de cada subitem. Confira os detalhes no documento oficial.</div></section>
 <section id="view-taf" class="section"><div class="section-title"><div><p class="eyebrow">03 / Preparação física</p><h1>TAF.</h1><p>Registre seus índices e acompanhe a evolução.</p></div></div><div class="notice" style="margin-bottom:17px">Natação: enquanto você estiver aprendendo, treine em piscina supervisionada, com orientação de segurança. Evite testes máximos ou treinos de intensidade sem avaliação adequada.</div><div class="tafgrid" id="tafGrid"></div><div class="card" style="margin-top:17px"><div class="cardhead"><div><h3>Treinos da semana</h3><p>Distribuição sugerida, adaptável ao condicionamento e à piscina.</p></div></div><div id="trainingList"></div></div><div class="card"><div class="cardhead"><div><h3>Minha busca por piscina</h3><p>Registre contatos, professores ou opções de horário.</p></div></div><textarea id="poolNotes" placeholder="Ex.: perguntar disponibilidade na piscina da UFAL; procurar professor em Coruripe..."></textarea><button class="btn primary" style="margin-top:10px" data-action="savePool">Salvar anotações</button></div></section>
 <section id="view-rotina" class="section"><div class="section-title"><div><p class="eyebrow">04 / Organização e constância</p><h1>Rotina.</h1><p>CNH B, pendências, lembretes e backup.</p></div></div><div class="split"><div><div class="card"><div class="cardhead"><div><h3>CNH categoria B</h3><p>Etapa inicial · provas e aulas conforme o seu processo.</p></div></div><div class="tasklist" id="licenseTasks"></div></div><div class="card"><div class="cardhead"><div><h3>Documentos e concurso</h3><p>Não esquecer das obrigações importantes.</p></div></div><div class="tasklist" id="adminTasks"></div></div><div class="card"><div class="cardhead"><div><h3>Pendências pessoais</h3><p>Para o que aparecer fora da grade.</p></div></div><form id="customForm" style="display:flex;gap:8px"><input type="text" id="customInput" maxlength="140" placeholder="Nova pendência" required><button class="btn primary" type="submit">+</button></form><div class="tasklist" id="customList" style="margin-top:13px"></div></div></div>
- <div><div class="card"><div class="cardhead"><div><h3>Modo de estudo</h3><p>Férias começam quando você confirmar.</p></div></div><div class="togline"><div><h3>Estou de férias</h3><p class="tiny muted">2h30 → 4h por dia de estudo</p></div><input type="checkbox" class="switch" id="vacationSwitch" aria-label="Ativar modo férias"></div><p class="tiny muted" style="margin-top:12px">A mudança não apaga o progresso nem força a antecipação dos assuntos.</p></div>
+ <div><div class="card"><div class="cardhead"><div><h3>Modo de estudo</h3><p>Férias começam quando você confirmar.</p></div></div><div class="togline"><div><h3>Estou de férias</h3><p class="tiny muted">4h30 de domingo a sexta · 1h30 aos sábados no ritmo de férias</p></div><input type="checkbox" class="switch" id="vacationSwitch" aria-label="Ativar modo férias"></div><p class="tiny muted" style="margin-top:12px">A mudança não apaga o progresso nem força a antecipação dos assuntos.</p></div>
 
  <div class="card" id="brasaCloudCard"><div class="cardhead"><div><div class="eyebrow">05 / Infraestrutura pessoal</div><h3>Nuvem & notificações</h3><p>Sincronização com conta privada · Web Push</p></div></div>
   <p class="cloud-status" id="cloudStatus" role="status" aria-live="polite">Verificando a conexão…</p>
@@ -96,7 +96,7 @@ input[type=number],input[type=date],input[type=time],input[type=text],input[type
  <div class="card"><div class="cardhead"><div><h3>Seus dados</h3><p>Backup independente da sincronização.</p></div></div><div class="formactions"><button class="btn primary" data-action="export">Exportar backup</button><button class="btn" data-action="report">Copiar resumo semanal</button><label class="btn" style="display:inline-block;cursor:pointer">Importar backup<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label></div><p class="tiny muted" style="margin-top:12px">Offline: os dados ficam no aparelho. Com conta conectada e internet, o progresso também é enviado ao servidor. Antes de trocar de aparelho, exportar um backup é recomendável.</p><div style="margin-top:15px"><button class="link" data-action="resetAll">Apagar todos os meus dados...</button></div></div>
  <div class="card"><h3>Prova objetiva + discursiva</h3><p class="dim tiny" style="margin-top:7px">24/01/2027 · 120 itens: 50 gerais e 70 específicos · Cebraspe. As datas podem mudar por retificação.</p><p class="tiny" style="margin-top:8px"><a href="https://www.cebraspe.org.br/concursos/cbm_al_26" rel="noopener" target="_blank">Consultar página oficial ↗</a></p></div></div></div>
 </section>
-<footer class="footer">BRASA v2 · plano pessoal de preparação · informações do Edital CBM-AL 2026, versão retificada até 22/10/2026</footer>
+<footer class="footer">BRASA v3 · plano pessoal de preparação · informações do Edital CBM-AL 2026, versão retificada até 22/10/2026</footer>
 </main></div>
 <nav class="bottomnav" id="mobileNav" aria-label="Navegação principal"></nav><div class="toast" id="toast" role="status"></div>
 <script>
@@ -182,10 +182,9 @@ const today=(now=new Date())=>{const p=new Intl.DateTimeFormat('en-US',{timeZone
 const isoToDate=s=>new Date(`${s}T12:00:00Z`), offset=(a,b)=>Math.round((Date.parse(`${a}T12:00:00Z`)-Date.parse(`${b}T12:00:00Z`))/86400000), weekday=s=>(isoToDate(s).getUTCDay()+6)%7;
 const nice=s=>isoToDate(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}), labels=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 // As semanas antigas continuam nos mesmos índices para preservar seus checklists.
-const legacyCount=D.weekly.length, DAY_MS=86400000, REST_DAY=5;
+const legacyCount=D.weekly.length, DAY_MS=86400000;
 const addDays=(date,days)=>new Date(isoToDate(date).getTime()+days*DAY_MS).toISOString().slice(0,10);
-const inPlan=date=>date>=D.begin&&date<D.exam;
-const isStudyDay=date=>inPlan(date)&&weekday(date)!==REST_DAY;
+const isStudyDay=date=>date>=D.begin&&date<D.exam;
 const legacyWeek=date=>Math.max(0,Math.min(legacyCount-1,Math.floor(offset(date,D.legacyBegin)/7)));
 const planWeek=date=>Math.floor(offset(date,D.begin)/7);
 const weekFor=date=>date<D.begin?legacyWeek(date):legacyCount+Math.min(D.plan.length-1,planWeek(date));
@@ -194,10 +193,22 @@ D.weekly.push(...D.plan.map(([name,qs,fis,qui,bio,mec,mat,red,extraId,extra,revi
   const first=weekStart(legacyCount+i), last=addDays(first,6);
   return {name,qs,range:shortDate(first)+'–'+shortDate(last),topics:[['fis',fis],['qui',qui],['bio',bio],['mec',mec],['mat',mat],['red',red],[extraId,extra],[reviewId,review]]};
 }));
+function duration(minutes){
+  const hours=Math.floor(minutes/60), remainder=minutes%60;
+  return hours?hours+'h'+(remainder?String(remainder).padStart(2,'0'):''):remainder+' min';
+}
 function shortDate(date){return isoToDate(date).toLocaleDateString('pt-BR',{day:'numeric',month:'short',timeZone:'UTC'}).replace('.','')}
 const subjectName=id=>D.subjects.find(s=>s.id===id).name;
 function studyBlocks(date,vacation=S.vacation){
   if(!isStudyDay(date))return [];
+  if(weekday(date)===5){
+    if(addDays(date,1)===D.exam)return [{title:'Revisão leve · fórmulas, erros recorrentes e estrutura da discursiva',minutes:vacation?45:30}];
+    const minutes=vacation?45:30;
+    return [
+      {title:'Revisão da semana · Física, Química e Biologia',minutes},
+      {title:'Questões mistas e correção do caderno de erros',minutes}
+    ];
+  }
   const topics=D.weekly[weekFor(date)].topics;
   const topic=(i,prefix='')=>prefix+subjectName(topics[i][0])+' · '+topics[i][1];
   const titles=[
@@ -209,7 +220,7 @@ function studyBlocks(date,vacation=S.vacation){
     [],
     [topic(0),topic(0,'Questões e correção · '),topic(6)]
   ][weekday(date)];
-  return titles.map((title,i)=>({title,minutes:(vacation?[90,90,60]:[60,60,30])[i]}));
+  return titles.map((title,i)=>({title,minutes:(vacation?[105,105,60]:[60,60,30])[i]}));
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Armazenamento indisponível: exporte os dados.')}window.BRASA_CLOUD?.changed?.(S)}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('visible');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('visible'),3200)}
@@ -234,7 +245,7 @@ const date=today(), di=weekday(date), legacy=date<D.begin;
 const blocks=legacy?D.dailyPre[di].map(title=>({title,minutes:goals/2})):studyBlocks(date);
 const planned=blocks.reduce((sum,block)=>sum+block.minutes,0);
 const status=date===D.exam?'Dia da prova':date>D.exam?'Cronograma encerrado':'Descanso dos estudos';
-$('todaySub').textContent=labels[di]+' · '+(planned?(planned===240?'4h':'2h30')+' planejadas':status);
+$('todaySub').textContent=labels[di]+' · '+(planned?duration(planned)+' de estudo':status);
 $('todayDay').textContent=labels[di].toUpperCase();
 const daily=blocks.map(({title,minutes},i)=>[legacy?`day:${date}:study:${i}`:`plan2:${date}:study:${i}`,title,`Bloco ${i+1} · ${minutes} min`]);
 daily.push([`training:${trainingWeek(date)}:${di}`,D.training[di],'Treinamento sugerido']);
@@ -247,13 +258,16 @@ $('weekStrip').innerHTML=D.weekly.slice(legacyCount).map((x,i)=>weekButton(x,i+l
 $('archiveWeeks').innerHTML=D.weekly.slice(0,legacyCount).map((x,i)=>weekButton(x,i,i+1)).join('');
 const archived=selectedWeek<legacyCount;
 if(archived)$('archiveWeeks').parentElement.open=true;
-$('scheduleMode').textContent=archived?'Modelo do cronograma anterior.':(S.vacation?'24h na semana · blocos de 90, 90 e 60 min.':'15h na semana · blocos de 60, 60 e 30 min.');
+let weeklyMinutes=0;
 const rows=Array.from({length:7},(_,i)=>{
   const di=archived?i:(i+6)%7, date=archived?null:addDays(weekStart(selectedWeek),i);
   const blocks=archived?D.dailyPre[di].map(title=>({title,minutes:75})):studyBlocks(date);
+  const minutes=blocks.reduce((sum,block)=>sum+block.minutes,0);
+  weeklyMinutes+=minutes;
   const schedule=blocks.map(b=>esc(b.title)+' ('+b.minutes+' min)').join('<br>');
-  return `<div class="focusrow"><div><b>${labels[di]}${date?' · '+shortDate(date):''}</b><small>${schedule||'Descanso dos estudos'}</small></div></div>`;
+  return `<div class="focusrow"><div><b>${labels[di]}${date?' · '+shortDate(date):''}</b><small>${schedule}</small></div><span class="tiny muted">${duration(minutes)}</span></div>`;
 });
+$('scheduleMode').textContent=archived?'Modelo do cronograma anterior.':duration(weeklyMinutes)+' de estudo na semana.';
 $('dailySchedule').innerHTML=rows.join('');
 $('qsubject').innerHTML=D.subjects.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');let q=S.questions.filter(x=>offset(today(),x.date)>=0&&offset(today(),x.date)<=((weekday(today())+1)%7));let n=q.reduce((s,x)=>s+x.correct+x.wrong+x.blank,0),net=q.reduce((s,x)=>s+x.correct-x.wrong,0);$('questionsTotal').textContent=`Nesta semana: ${n} questões registradas · saldo líquido simplificado: ${net}.`;$('recentQuestions').innerHTML=S.questions.slice(-4).reverse().map(x=>`<div class="list-record"><div><b>${esc(D.subjects.find(s=>s.id===x.subject)?.name||'Misto')}</b><small>${nice(x.date)} · ${x.correct} certas, ${x.wrong} erradas, ${x.blank} brancas</small></div><b>${x.correct-x.wrong>0?'+':''}${x.correct-x.wrong}</b></div>`).join('');}
 function renderSyllabus(){const all=Object.entries(D.syllabus).reduce((a,[s,v])=>a+v.length,0), done=Object.values(S.subjects).reduce((sum,table)=>sum+Object.values(table||{}).filter(Boolean).length,0),p=percent(done,all);ring('syllabusRing',p);$('syllabusPct').textContent=`${p}%`;$('syllabusSummary').textContent=`${done} de ${all} agrupamentos concluídos`;$('syllabusFilter').value=subjectFilter;let subjects=D.subjects.filter(s=>subjectFilter==='all'||s.group===subjectFilter);$('subjectList').innerHTML=subjects.map(s=>{let total=D.syllabus[s.id].length,count=D.syllabus[s.id].filter((_,i)=>S.subjects[s.id]?.[i]).length;return `<button class="subject" data-subject="${s.id}" style="text-align:left;${selectedSubject===s.id?'border-color:'+s.hue:''}"><div class="subjectname"><i class="subjectdot" style="background:${s.hue}"></i>${esc(s.name)}</div><p>${esc(s.status)}</p><div class="progress"><div class="bar" style="width:${percent(count,total)}%;background:${s.hue}"></div></div><div class="tiny muted" style="margin-top:5px">${count}/${total}</div></button>`}).join('');let s=D.subjects.find(x=>x.id===selectedSubject)||D.subjects[0],topics=D.syllabus[s.id],d=topics.filter((_,i)=>S.subjects[s.id]?.[i]).length;$('subjectDetail').innerHTML=`<div class="cardhead"><div><div class="eyebrow">Lista de revisão · ${s.group}</div><h2 style="margin-top:6px">${esc(s.name)}</h2><p>${d}/${topics.length} agrupamentos dominados</p></div></div><div class="tasklist">${topics.map((t,i)=>`<div class="task"><input type="checkbox" id="s-${s.id}-${i}" data-syllabus="${s.id}:${i}" ${S.subjects[s.id]?.[i]?'checked':''}><label for="s-${s.id}-${i}">${esc(t)}</label></div>`).join('')}</div>`;}
