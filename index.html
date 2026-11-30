@@ -68,7 +68,7 @@ input[type=number],input[type=date],input[type=time],input[type=text],input[type
 <section id="view-edital" class="section"><div class="section-title"><div><p class="eyebrow">02 / Cobertura de conteúdo</p><h1>Meu edital.</h1><p>Assuntos agrupados por disciplina, marcados conforme o domínio.</p></div></div><div class="card"><div class="cardfloat"><div class="ring" id="syllabusRing"><div class="ringinner" id="syllabusPct">0%</div></div><div><h3>Conteúdos dominados</h3><p class="dim tiny" id="syllabusSummary">0 de 0 agrupamentos</p><p class="tiny muted">Marque somente quando conseguir resolver questões sem consulta.</p></div></div></div><div class="card"><div class="cardhead"><h3>Disciplinas</h3><select id="syllabusFilter" style="max-width:155px"><option value="all">Todas</option><option value="Específicos">Específicos</option><option value="Gerais">Gerais</option><option value="Discursiva">Discursiva</option></select></div><div id="subjectList" class="subjects"></div></div><div id="subjectDetail" class="card"></div><div class="notice">Esses itens são agrupamentos pedagógicos do conteúdo do edital, não uma transcrição integral de cada subitem. Confira os detalhes no documento oficial.</div></section>
 <section id="view-taf" class="section"><div class="section-title"><div><p class="eyebrow">03 / Preparação física</p><h1>TAF.</h1><p>Registre seus índices e acompanhe a evolução.</p></div></div><div class="notice" style="margin-bottom:17px">Natação: enquanto você estiver aprendendo, treine em piscina supervisionada, com orientação de segurança. Evite testes máximos ou treinos de intensidade sem avaliação adequada.</div><div class="tafgrid" id="tafGrid"></div><div class="card" style="margin-top:17px"><div class="cardhead"><div><h3>Treinos da semana</h3><p>Distribuição sugerida, adaptável ao condicionamento e à piscina.</p></div></div><div id="trainingList"></div></div><div class="card"><div class="cardhead"><div><h3>Minha busca por piscina</h3><p>Registre contatos, professores ou opções de horário.</p></div></div><textarea id="poolNotes" placeholder="Ex.: perguntar disponibilidade na piscina da UFAL; procurar professor em Coruripe..."></textarea><button class="btn primary" style="margin-top:10px" data-action="savePool">Salvar anotações</button></div></section>
 <section id="view-rotina" class="section"><div class="section-title"><div><p class="eyebrow">04 / Organização e constância</p><h1>Rotina.</h1><p>CNH B, pendências, lembretes e backup.</p></div></div><div class="split"><div><div class="card"><div class="cardhead"><div><h3>CNH categoria B</h3><p>Etapa inicial · provas e aulas conforme o seu processo.</p></div></div><div class="tasklist" id="licenseTasks"></div></div><div class="card"><div class="cardhead"><div><h3>Documentos e concurso</h3><p>Não esquecer das obrigações importantes.</p></div></div><div class="tasklist" id="adminTasks"></div></div><div class="card"><div class="cardhead"><div><h3>Pendências pessoais</h3><p>Para o que aparecer fora da grade.</p></div></div><form id="customForm" style="display:flex;gap:8px"><input type="text" id="customInput" maxlength="140" placeholder="Nova pendência" required><button class="btn primary" type="submit">+</button></form><div class="tasklist" id="customList" style="margin-top:13px"></div></div></div>
- <div><div class="card"><div class="cardhead"><div><h3>Modo de estudo</h3><p>Férias começam quando você confirmar.</p></div></div><div class="togline"><div><h3>Estou de férias</h3><p class="tiny muted">4h30 de domingo a sexta · 1h30 aos sábados no ritmo de férias</p></div><input type="checkbox" class="switch" id="vacationSwitch" aria-label="Ativar modo férias"></div><p class="tiny muted" style="margin-top:12px">A mudança não apaga o progresso nem força a antecipação dos assuntos.</p></div>
+ <div><div class="card"><div class="cardhead"><div><h3>Modo de estudo</h3><p>Férias começam quando você confirmar.</p></div></div><div class="togline"><div><h3>Estou de férias</h3><p class="tiny muted">4h por dia de segunda a sábado · domingo livre no ritmo de férias</p></div><input type="checkbox" class="switch" id="vacationSwitch" aria-label="Ativar modo férias"></div><p class="tiny muted" style="margin-top:12px">A mudança não apaga o progresso nem força a antecipação dos assuntos.</p></div>
 
  <div class="card" id="brasaCloudCard"><div class="cardhead"><div><div class="eyebrow">05 / Infraestrutura pessoal</div><h3>Nuvem & notificações</h3><p>Sincronização com conta privada · Web Push</p></div></div>
   <p class="cloud-status" id="cloudStatus" role="status" aria-live="polite">Verificando a conexão…</p>
@@ -174,7 +174,7 @@ window.BRASA_DATA = {
 </script><script>
 (()=>{'use strict';
 const D=window.BRASA_DATA, KEY='brasa.cbmal.v1', NAV=[['home','⌂','Início'],['estudos','▤','Estudos'],['edital','☷','Edital'],['taf','◉','TAF'],['rotina','◇','Rotina']];
-const def=()=>({version:1, vacation:true, ticked:{}, subjects:{}, taf:{push:20}, history:[], questions:[], custom:[], pool:'', reminder:'08:00', alertOpen:false, created:new Date().toISOString()});
+const def=()=>({version:1, vacation:false, ticked:{}, subjects:{}, taf:{push:20}, history:[], questions:[], custom:[], pool:'', reminder:'08:00', alertOpen:false, created:new Date().toISOString()});
 function readState(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.version===1?{...def(),...x,ticked:x.ticked||{},subjects:x.subjects||{},taf:x.taf||{},history:x.history||[],questions:x.questions||[],custom:x.custom||[]}:def()}catch(e){return def()}}
 let S=readState(), selectedWeek=0, selectedSubject='fis', subjectFilter='all', timerSeconds=1500, timerTotal=1500, timerInterval=null, timerRunning=false;
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -202,13 +202,14 @@ const subjectName=id=>D.subjects.find(s=>s.id===id).name;
 function studyBlocks(date,vacation=S.vacation){
   if(!isStudyDay(date))return [];
   if(weekday(date)===5){
-    if(addDays(date,1)===D.exam)return [{title:'Revisão leve · fórmulas, erros recorrentes e estrutura da discursiva',minutes:vacation?45:30}];
-    const minutes=vacation?45:30;
+    if(addDays(date,1)===D.exam)return [{title:'Revisão leve · fórmulas, erros recorrentes e estrutura da discursiva',minutes:120}];
     return [
-      {title:'Revisão da semana · Física, Química e Biologia',minutes},
-      {title:'Questões mistas e correção do caderno de erros',minutes}
+      {title:'Revisão da semana · Física, Química e Biologia',minutes:90},
+      {title:'Questões mistas e correção do caderno de erros',minutes:90},
+      {title:'Matemática e Mecânica · revisão por questões',minutes:60}
     ];
   }
+  if(weekday(date)===6)return [];
   const topics=D.weekly[weekFor(date)].topics;
   const topic=(i,prefix='')=>prefix+subjectName(topics[i][0])+' · '+topics[i][1];
   const titles=[
@@ -220,7 +221,7 @@ function studyBlocks(date,vacation=S.vacation){
     [],
     [topic(0),topic(0,'Questões e correção · '),topic(6)]
   ][weekday(date)];
-  return titles.map((title,i)=>({title,minutes:(vacation?[105,105,60]:[60,60,30])[i]}));
+  return titles.map((title,i)=>({title,minutes:(vacation?[90,90,60]:[60,60,30])[i]}));
 }
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Armazenamento indisponível: exporte os dados.')}window.BRASA_CLOUD?.changed?.(S)}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('visible');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('visible'),3200)}
